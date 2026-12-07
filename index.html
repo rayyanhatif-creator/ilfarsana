@@ -58,7 +58,7 @@
 <div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><div><span id="detailIcon" class="card-icon" style="display:inline-grid"></span><h2 id="detailTitle"></h2><p id="detailDesc" class="sub"></p></div><button id="closeDetail" class="smallbtn" aria-label="إغلاق التفاصيل">إغلاق ✕</button></div>
 <div class="two">
 <div class="panel"><h3>🎓 مدة الدراسة</h3><p id="detailDuration"></p><small class="muted">تختلف حسب الجامعة والخطة والسنة التحضيرية.</small></div>
-<div class="panel"><h3>📊 القبول</h3><p id="detailAdmission"></p><small class="muted">النسبة المنشورة ليست ضمانًا للقبول؛ تختلف المنافسة كل سنة.</small></div>
+<div class="panel"><h3>📊 القبول</h3><p id="detailAdmission"></p><small class="muted">النسبة المنشورة ليست ضمانًا للقبول؛ تختلف المنافسة كل سنة.</small><div id="detailCutoff" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)"></div><a href="admissions.html" class="smallbtn" style="display:inline-block;margin-top:8px">عرض النسب الموثقة ومصادرها ↗</a></div>
 <div class="panel"><h3>🏛️ الجامعات</h3><div id="detailUniversities"></div></div>
 <div class="panel"><h3>💼 سوق العمل</h3><p id="detailMarket"></p><small class="muted">مؤشر عام وليس ضمانًا للتوظيف. يتغير حسب الفرع والمدينة والخبرة والمهارات.</small></div>
 </div>
@@ -129,6 +129,16 @@ function openMajorDetail(m){
 const info=fieldStudy[m.field]||fieldStudy.business;
 $("detailIcon").textContent=m.icon;$("detailTitle").textContent=m.name;$("detailDesc").textContent=m.desc;
 $("detailDuration").textContent=info.duration;$("detailAdmission").textContent=info.admission;
+ const cutoffExamples={
+ health:"جامعة الإمام عبدالرحمن بن فيصل · 1445هـ: المسار الصحي — الطلاب 92.39٪، الطالبات 94.84٪.",
+ tech:"جامعة الإمام عبدالرحمن بن فيصل · 1445هـ: مسار علوم الحاسب وتقنية المعلومات — الطلاب 90.89٪، الطالبات 92.37٪.",
+ engineering:"جامعة الإمام عبدالرحمن بن فيصل · 1445هـ: مسار الهندسة — الطلاب 91.24٪، الطالبات 95.78٪.",
+ business:"جامعة الإمام عبدالرحمن بن فيصل · 1445هـ: مسار إدارة الأعمال — الطلاب 87.14٪، الطالبات 89.95٪.",
+ humanities:"جامعة الإمام عبدالرحمن بن فيصل · 1445هـ: مثال تاريخي؛ الآداب للطالبات 79.52٪، والشريعة والقانون: الطلاب 87.31٪ للقانون و86.41٪ للشريعة، والطالبات 88.80٪ للشريعة.",
+ creative:"جامعة الإمام عبدالرحمن بن فيصل · 1445هـ: التصميم التطبيقي للطالبات 91.69٪، والتصميم المرئي 87.25٪."
+ };
+ const cutoff=$("detailCutoff");cutoff.textContent=cutoffExamples[m.field]||"تختلف النسبة حسب الجامعة والتخصص والسنة. افتح صفحة النسب الموثقة للاطلاع على الأرقام المتاحة ومصادرها.";
+ const cutoffNote=document.createElement("small");cutoffNote.className="muted";cutoffNote.style.display="block";cutoffNote.style.marginTop="6px";cutoffNote.textContent="هذه نسب قبول تاريخية لمسارات محددة في جامعة واحدة لعام 1445هـ، وليست نسبة هذا التخصص بعينه ولا ضمانًا للقبول.";cutoff.append(cutoffNote);
 $("detailMarket").textContent=info.market;$("detailStudy").textContent=info.study;$("detailJobs").textContent="مجالات العمل المحتملة: "+info.jobs;
 const list=$("detailUniversities");list.innerHTML="";
 info.universities.forEach(([name,url])=>{const row=document.createElement("p");row.style.margin="6px 0";const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.style.color="var(--green2)";a.style.textDecoration="underline";a.textContent=name+" ↗";row.append(a);list.append(row)});
