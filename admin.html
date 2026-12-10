@@ -2,10 +2,19 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102a24"><title>إدارة دليل الفرسان</title>
 <style>
 :root{--green:#12392e;--green2:#21634d;--bg:#f4f7f4;--ink:#19241f;--muted:#68756d;--line:#dfe7e0;--gold:#d6b56d;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65}button,input,select,textarea{font:inherit}.wrap{width:min(1180px,94%);margin:auto}.top{background:var(--green);color:white;padding:15px 0}.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:19px;font-weight:850}.brand small{display:block;font-size:12px;color:#c7d9ce;font-weight:500}.btn{border:0;border-radius:11px;padding:10px 15px;background:var(--gold);color:#1b2b22;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.btn.dark{background:var(--green);color:white}.btn.ghost{background:white;border:1px solid var(--line);color:var(--green)}.main{padding:28px 0 50px}.warn{background:#fff4d9;border:1px solid #ead7a3;color:#66501e;padding:15px;border-radius:14px;margin-bottom:20px}.head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}.head h1{margin:0;font-size:30px}.head p{margin:3px 0;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:28px;color:var(--green)}.layout{display:grid;grid-template-columns:230px 1fr;gap:18px}.side{background:white;border:1px solid var(--line);border-radius:16px;padding:10px;height:max-content}.tab{width:100%;text-align:right;border:0;background:transparent;border-radius:10px;padding:12px;cursor:pointer;color:#44544a;font-weight:700}.tab.active,.tab:hover{background:#e8f2eb;color:var(--green)}.panel h2{margin:0 0 4px}.muted{color:var(--muted);font-size:13px}.field{margin:12px 0}.field label{display:block;font-weight:750;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;border:1px solid #d7e0d8;border-radius:10px;padding:10px 11px;background:#fcfdfc;color:var(--ink)}.field textarea{min-height:85px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tablewrap{overflow:auto;margin-top:14px}table{border-collapse:collapse;width:100%;min-width:640px}th,td{text-align:right;border-bottom:1px solid var(--line);padding:11px;font-size:14px}th{background:#f5f8f5;color:#526158}.badge{display:inline-block;padding:3px 8px;border-radius:99px;background:#e6f3e9;color:#21634d;font-size:12px}.section{display:none}.section.active{display:block}.actionrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.msg{display:none;background:#e5f4e8;color:#205a39;padding:12px;border-radius:10px;margin-top:12px}.msg.show{display:block}.empty{padding:20px;text-align:center;color:var(--muted)}@media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto}.tab{white-space:nowrap;width:auto}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.grid2{grid-template-columns:1fr}.head h1{font-size:25px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:23px}}
-</style></head><body>
-<header class="top"><div class="wrap toprow"><div class="brand">لوحة إدارة دليل الفرسان<small>إدارة التخصصات ومعلومات القبول والإرشاد الجامعي</small></div><a class="btn" href="./">عرض الموقع ↗</a></div></header>
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head><body>
+<header class="top"><div class="wrap toprow"><div class="brand">لوحة إدارة دليل الفرسان<small>إدارة التخصصات ومعلومات القبول والإرشاد الجامعي</small></div><div style="display:flex;gap:8px;align-items:center"><button class="btn" id="signOutBtn" style="display:none">تسجيل الخروج</button><a class="btn" href="./">عرض الموقع ↗</a></div></div></header>
 <main class="wrap main">
-<div class="warn"><b>تنبيه مهم — هذه نسخة معاينة وليست لوحة إدارة آمنة بعد.</b><br>الموقع مستضاف كصفحات ثابتة؛ لا توجد مصادقة مسؤولين أو قاعدة بيانات مربوطة حتى الآن. أي تغييرات تجريبية هنا تبقى في هذا المتصفح فقط ولا تُحدّث الموقع العام. لا تدخل بيانات طلاب حقيقية. قبل الاستخدام الفعلي سنربطها بتسجيل دخول إداري وقاعدة بيانات بصلاحيات آمنة.</div>
+<section id="loginGate" class="panel" style="max-width:560px;margin:24px auto">
+<h1 style="margin-top:0">دخول مشرف دليل الفرسان</h1>
+<p class="muted">الدخول مخصص للبريد المعتمد. استخدم بريدك وكلمة مرور تختارها بنفسك؛ لا تشارك كلمة المرور مع أحد.</p>
+<div class="field"><label for="adminEmail">البريد الإلكتروني</label><input id="adminEmail" type="email" value="w.alshahrani277@gmail.com" readonly></div>
+<div class="field"><label for="adminPassword">كلمة المرور</label><input id="adminPassword" type="password" autocomplete="current-password" minlength="8" placeholder="8 أحرف على الأقل" required></div>
+<div class="actionrow"><button class="btn dark" id="loginBtn">تسجيل الدخول</button><button class="btn ghost" id="signupBtn">إنشاء الحساب أول مرة</button></div>
+<div id="authMessage" class="msg" style="display:block;min-height:0" role="status">إذا أنشأت الحساب الآن، افتح رسالة التأكيد التي تصلك على البريد ثم ارجع وسجّل الدخول.</div>
+</section>
+<div id="adminApp" style="display:none">\n<div class="warn"><b>تنبيه: بعض نماذج إدارة التخصصات والقبول ما زالت معاينة؛ بيانات استبيانات الطلاب محفوظة فعليًا في قاعدة البيانات.</b><br>الموقع مستضاف كصفحات ثابتة؛ لا توجد مصادقة مسؤولين أو قاعدة بيانات مربوطة حتى الآن. أي تغييرات تجريبية هنا تبقى في هذا المتصفح فقط ولا تُحدّث الموقع العام. لا تدخل بيانات طلاب حقيقية. قبل الاستخدام الفعلي سنربطها بتسجيل دخول إداري وقاعدة بيانات بصلاحيات آمنة.</div>
 <div class="head"><div><h1>مرحبًا بك 👋</h1><p>إدارة محتوى الإرشاد الجامعي لطلاب أول وثاني وثالث ثانوي.</p></div><span class="badge">نسخة تجريبية للواجهة</span></div>
 <div class="stats"><div class="stat"><small>التخصصات في الموقع</small><strong id="statMajors">19</strong></div><div class="stat"><small>بيانات قبول موثقة</small><strong id="statAdmission">0</strong></div><div class="stat"><small>جامعات مضافة</small><strong id="statUniversities">0</strong></div><div class="stat"><small>استبيانات محفوظة</small><strong>—</strong><small>تحتاج ربط قاعدة البيانات</small></div></div>
 <div class="layout"><nav class="side" aria-label="أقسام الإدارة"><button class="tab active" data-tab="dashboard">نظرة عامة</button><button class="tab" data-tab="majors">التخصصات</button><button class="tab" data-tab="admissions">نسب القبول</button><button class="tab" data-tab="universities">الجامعات</button><button class="tab" data-tab="market">سوق العمل</button><button class="tab" data-tab="surveys">استبيانات الطلاب</button><button class="tab" data-tab="settings">إعدادات الربط</button></nav>
@@ -15,11 +24,69 @@
 <section class="section" id="admissions"><div class="panel"><h2>إضافة سجل قبول</h2><p class="muted">كل نسبة يجب أن ترتبط بجامعة وبرنامج وسنة ومصدر رسمي. لا تخلط بين الحد الأدنى للتقديم والنسبة التنافسية للقبول الفعلي.</p><div class="grid2"><div class="field"><label for="admissionUniversity">الجامعة</label><input id="admissionUniversity" placeholder="اسم الجامعة"></div><div class="field"><label for="admissionMajor">التخصص / البرنامج</label><input id="admissionMajor" placeholder="مثال: الهندسة الكهربائية"></div><div class="field"><label for="admissionYear">سنة القبول</label><input id="admissionYear" placeholder="مثال: 2026/2027"></div><div class="field"><label for="admissionRate">النسبة المنشورة (%)</label><input type="number" min="0" max="100" id="admissionRate" placeholder="أدخل رقمًا موثقًا"></div></div><div class="field"><label for="admissionType">نوع الرقم</label><select id="admissionType"><option>حد أدنى للتقديم</option><option>أقل نسبة قبول تنافسية منشورة</option><option>نسبة موزونة محسوبة من المعادلة الرسمية</option></select></div><div class="field"><label for="admissionSource">رابط المصدر الرسمي</label><input type="url" id="admissionSource" placeholder="https://..."></div><button class="btn dark" id="previewAdmission">تحقق من السجل</button><div class="msg" id="admissionMsg"></div></div></section>
 <section class="section" id="universities"><div class="panel"><h2>إضافة جامعة</h2><div class="grid2"><div class="field"><label for="universityName">اسم الجامعة</label><input id="universityName" placeholder="اسم الجامعة"></div><div class="field"><label for="universityCity">المدينة</label><input id="universityCity" placeholder="الرياض"></div></div><div class="field"><label for="universityUrl">رابط الموقع الرسمي أو القبول</label><input type="url" id="universityUrl" placeholder="https://..."></div><div class="field"><label for="universityPrograms">البرامج المرتبطة</label><textarea id="universityPrograms" placeholder="أدخل أسماء البرامج بعد التحقق من دليل الجامعة"></textarea></div><button class="btn dark" id="previewUniversity">تحقق من السجل</button><div class="msg" id="universityMsg"></div></div></section>
 <section class="section" id="market"><div class="panel"><h2>مؤشر سوق العمل</h2><p class="muted">يجب أن يستند التقييم إلى بيانات منشورة، وأن يوضح سنة البيانات ونوعها. نسبة التوطين لا تعني وحدها أن الطلب مرتفع.</p><div class="grid2"><div class="field"><label for="marketMajor">التخصص / المهنة</label><input id="marketMajor" placeholder="مثال: مهندس صناعي"></div><div class="field"><label for="marketLevel">التقييم</label><select id="marketLevel"><option>لا تتوفر بيانات كافية</option><option>مؤشرات طلب مرتفع</option><option>مؤشرات طلب متوسط</option><option>الطلب يختلف حسب المنطقة والخبرة</option></select></div><div class="field"><label for="marketYear">سنة البيانات</label><input id="marketYear" placeholder="مثال: 2025"></div><div class="field"><label for="marketSource">رابط المصدر</label><input type="url" id="marketSource" placeholder="رابط تقرير رسمي"></div></div><button class="btn dark" id="previewMarket">تحقق من السجل</button><div class="msg" id="marketMsg"></div><p><a target="_blank" rel="noopener noreferrer" href="https://nlo.gov.sa/en/products/reports/ksa-job-openings-and-vacancies-report/">المرصد الوطني للعمل: تقارير الوظائف الشاغرة ↗</a></p></div></section>
-<section class="section" id="surveys"><div class="panel"><h2>استبيانات الطلاب</h2><p>لا توجد بيانات متاحة هنا لأن الاستبيان لم يُربط بقاعدة بيانات. بعد الربط، لن يتمكن إلا المسؤول المخوّل من قراءة إجابات الطلاب.</p><div class="warn">لا تُعرض بيانات الاستبيان للعموم. نحتاج صلاحيات قراءة خاصة للمسؤولين وسياسة حماية بيانات قبل تشغيل هذه الميزة.</div></div></section>
+<section class="section" id="surveys"><div class="panel"><div class="head"><div><h2>استبيانات الطلاب</h2><p class="muted">البيانات محفوظة في Supabase ولا تظهر إلا للمشرف المعتمد.</p></div><button class="btn dark" id="refreshSurveys">تحديث القائمة</button></div><div id="surveyLoadMsg" class="msg" style="display:block">جارٍ تحميل الاستبيانات…</div><div class="tablewrap"><table><thead><tr><th>الطالب</th><th>الصف والفصل</th><th>أبرز الميول</th><th>ملاحظة الطالب</th><th>تاريخ الإرسال</th></tr></thead><tbody id="surveyRows"></tbody></table></div></div></section>
 <section class="section" id="settings"><div class="panel"><h2>إعدادات الربط</h2><p>لتحويل هذه الواجهة إلى لوحة إدارة فعلية، نحتاج إعداد Supabase للمشروع:</p><ol><li>رابط مشروع Supabase.</li><li>مفتاح Publishable أو anon العام فقط، إذا لزم ربط الواجهة.</li><li>تفعيل تسجيل دخول المسؤولين من Supabase Auth.</li><li>إنشاء جداول التخصصات والجامعات والقبول وسوق العمل.</li><li>تفعيل RLS وسياسات تمنع الزوار من قراءة استبيانات الطلاب أو تعديل محتوى الإدارة.</li></ol><div class="warn"><b>لا ترسل أبدًا service_role key أو أي مفتاح سري.</b> لا تضع كلمات مرور في ملفات الموقع أو GitHub.</div><p class="muted">لا توجد إعدادات اتصال محفوظة في هذه الصفحة.</p></div></section>
 </div></div>
+</div>
 </main>
 <script>
+const {createClient}=supabase;
+const farsanAdminSupabase=createClient("https://daqtkhhlqlkpypffecel.supabase.co","sb_publishable_mwiKjxLYtMCXwZ_ZdC7TLA_6Gz4GbiD");
+const allowedAdminEmail="w.alshahrani277@gmail.com";
+const authMessage=document.getElementById("authMessage");
+function authNotice(text,isError=false){authMessage.textContent=text;authMessage.style.background=isError?"#fde9e7":"#e5f4e8";authMessage.style.color=isError?"#8b2118":"#205a39";authMessage.classList.add("show");}
+async function enterAdmin(){
+ const {data:{user}}=await farsanAdminSupabase.auth.getUser();
+ if(!user)return false;
+ if((user.email||"").toLowerCase()!==allowedAdminEmail){await farsanAdminSupabase.auth.signOut();authNotice("هذا البريد غير مخوّل لدخول لوحة دليل الفرسان.",true);return false;}
+ const {error}=await farsanAdminSupabase.rpc("claim_ilfarsana_admin");
+ if(error){await farsanAdminSupabase.auth.signOut();authNotice("تعذر اعتماد صلاحية المشرف: "+error.message,true);return false;}
+ document.getElementById("loginGate").style.display="none";
+ document.getElementById("adminApp").style.display="block";
+ document.getElementById("signOutBtn").style.display="inline-flex";
+ await loadSurveys();
+ return true;
+}
+document.getElementById("loginBtn").addEventListener("click",async()=>{
+ const email=document.getElementById("adminEmail").value;
+ const password=document.getElementById("adminPassword").value;
+ if(password.length<8){authNotice("اكتب كلمة مرور من 8 أحرف على الأقل.",true);return;}
+ const {error}=await farsanAdminSupabase.auth.signInWithPassword({email,password});
+ if(error){authNotice("تعذر تسجيل الدخول. إذا لم تنشئ الحساب، اختر «إنشاء الحساب أول مرة». وإذا أنشأته فتأكد من تأكيد البريد وكلمة المرور.",true);return;}
+ await enterAdmin();
+});
+document.getElementById("signupBtn").addEventListener("click",async()=>{
+ const email=document.getElementById("adminEmail").value;
+ const password=document.getElementById("adminPassword").value;
+ if(password.length<8){authNotice("اختر كلمة مرور من 8 أحرف على الأقل.",true);return;}
+ document.getElementById("signupBtn").disabled=true;
+ const {data,error}=await farsanAdminSupabase.auth.signUp({email,password,options:{emailRedirectTo:window.location.href.split("#")[0]}});
+ document.getElementById("signupBtn").disabled=false;
+ if(error){authNotice("تعذر إنشاء الحساب: "+error.message,true);return;}
+ if(data.session){await enterAdmin();return;}
+ authNotice("تم طلب إنشاء الحساب. افتح رسالة تأكيد البريد الإلكتروني، ثم ارجع لهذه الصفحة وسجّل الدخول.");
+});
+document.getElementById("signOutBtn").addEventListener("click",async()=>{await farsanAdminSupabase.auth.signOut();location.reload();});
+async function loadSurveys(){
+ const msgBox=document.getElementById("surveyLoadMsg"),tbody=document.getElementById("surveyRows");
+ if(!tbody)return;
+ msgBox.style.display="block";msgBox.textContent="جارٍ تحميل الاستبيانات…";tbody.replaceChildren();
+ const {data,error}=await farsanAdminSupabase.from("ilfarsana_interest_surveys").select("id,student_name,student_class,top_interests,student_note,created_at,answers").order("created_at",{ascending:false}).limit(500);
+ if(error){msgBox.textContent="تعذر تحميل الاستبيانات. تحقق من صلاحية المشرف واتصال الإنترنت.";return;}
+ msgBox.textContent="عدد الاستبيانات المحفوظة: "+data.length;
+ if(!data.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.textContent="لا توجد استبيانات حتى الآن.";td.className="empty";tr.append(td);tbody.append(tr);return;}
+ for(const item of data){
+  const tr=document.createElement("tr");
+  const interests=Array.isArray(item.top_interests)?item.top_interests.map(x=>x.fieldName||x.field||"").filter(Boolean).join("، "):"";
+  const values=[item.student_name,item.student_class,interests,item.student_note||"—",new Date(item.created_at).toLocaleString("ar-SA")];
+  for(const value of values){const td=document.createElement("td");td.textContent=String(value||"—");tr.append(td);}
+  const details=document.createElement("details"),summary=document.createElement("summary"),pre=document.createElement("pre");
+  summary.textContent="تفاصيل الإجابات";pre.style.whiteSpace="pre-wrap";pre.style.maxWidth="380px";pre.textContent=JSON.stringify(item.answers||{},null,2);details.append(summary,pre);
+  const td=document.createElement("td");td.append(details);tr.append(td);tbody.append(tr);
+ }
+}
+document.getElementById("refreshSurveys").addEventListener("click",loadSurveys);
+(async()=>{const {data:{session}}=await farsanAdminSupabase.auth.getSession();if(session)await enterAdmin();})();
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===b.dataset.tab))}));
 function msg(id,text){const el=document.getElementById(id);el.textContent=text;el.classList.add("show")}
 document.getElementById("previewMajor").addEventListener("click",()=>{if(!document.getElementById("majorName").value.trim()){msg("majorMsg","اكتب اسم التخصص أولًا.");return}msg("majorMsg","تم فحص نموذج "+document.getElementById("majorName").value.trim()+". هذه معاينة فقط؛ لم يُحفظ التغيير أو يُنشر على الموقع.")});
