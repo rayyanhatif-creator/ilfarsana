@@ -1,7 +1,45 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102a24"><title>إدارة دليل الفرسان</title>
 <style>
-:root{--green:#12392e;--green2:#21634d;--bg:#f4f7f4;--ink:#19241f;--muted:#68756d;--line:#dfe7e0;--gold:#d6b56d;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65}button,input,select,textarea{font:inherit}.wrap{width:min(1180px,94%);margin:auto}.top{background:var(--green);color:white;padding:15px 0}.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:19px;font-weight:850}.brand small{display:block;font-size:12px;color:#c7d9ce;font-weight:500}.btn{border:0;border-radius:11px;padding:10px 15px;background:var(--gold);color:#1b2b22;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.btn.dark{background:var(--green);color:white}.btn.ghost{background:white;border:1px solid var(--line);color:var(--green)}.main{padding:28px 0 50px}.warn{background:#fff4d9;border:1px solid #ead7a3;color:#66501e;padding:15px;border-radius:14px;margin-bottom:20px}.head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}.head h1{margin:0;font-size:30px}.head p{margin:3px 0;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:28px;color:var(--green)}.layout{display:grid;grid-template-columns:230px 1fr;gap:18px}.side{background:white;border:1px solid var(--line);border-radius:16px;padding:10px;height:max-content}.tab{width:100%;text-align:right;border:0;background:transparent;border-radius:10px;padding:12px;cursor:pointer;color:#44544a;font-weight:700}.tab.active,.tab:hover{background:#e8f2eb;color:var(--green)}.panel h2{margin:0 0 4px}.muted{color:var(--muted);font-size:13px}.field{margin:12px 0}.field label{display:block;font-weight:750;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;border:1px solid #d7e0d8;border-radius:10px;padding:10px 11px;background:#fcfdfc;color:var(--ink)}.field textarea{min-height:85px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tablewrap{overflow:auto;margin-top:14px}table{border-collapse:collapse;width:100%;min-width:640px}th,td{text-align:right;border-bottom:1px solid var(--line);padding:11px;font-size:14px}th{background:#f5f8f5;color:#526158}.badge{display:inline-block;padding:3px 8px;border-radius:99px;background:#e6f3e9;color:#21634d;font-size:12px}.section{display:none}.section.active{display:block}.actionrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.msg{display:none;background:#e5f4e8;color:#205a39;padding:12px;border-radius:10px;margin-top:12px}.msg.show{display:block}.empty{padding:20px;text-align:center;color:var(--muted)}@media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto}.tab{white-space:nowrap;width:auto}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.grid2{grid-template-columns:1fr}.head h1{font-size:25px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:23px}}
+:root{--green:#12392e;--green2:#21634d;--bg:#f4f7f4;--ink:#19241f;--muted:#68756d;--line:#dfe7e0;--gold:#d6b56d;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65}button,input,select,textarea{font:inherit}.wrap{width:min(1180px,94%);margin:auto}.top{background:var(--green);color:white;padding:15px 0}.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:19px;font-weight:850}.brand small{display:block;font-size:12px;color:#c7d9ce;font-weight:500}.btn{border:0;border-radius:11px;padding:10px 15px;background:var(--gold);color:#1b2b22;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.btn.dark{background:var(--green);color:white}.btn.ghost{background:white;border:1px solid var(--line);color:var(--green)}.main{padding:28px 0 50px}.warn{background:#fff4d9;border:1px solid #ead7a3;color:#66501e;padding:15px;border-radius:14px;margin-bottom:20px}.head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}.head h1{margin:0;font-size:30px}.head p{margin:3px 0;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:28px;color:var(--green)}.layout{display:grid;grid-template-columns:230px 1fr;gap:18px}.side{background:white;border:1px solid var(--line);border-radius:16px;padding:10px;height:max-content}.tab{width:100%;text-align:right;border:0;background:transparent;border-radius:10px;padding:12px;cursor:pointer;color:#44544a;font-weight:700}.tab.active,.tab:hover{background:#e8f2eb;color:var(--green)}.panel h2{margin:0 0 4px}.muted{color:var(--muted);font-size:13px}.field{margin:12px 0}.field label{display:block;font-weight:750;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;border:1px solid #d7e0d8;border-radius:10px;padding:10px 11px;background:#fcfdfc;color:var(--ink)}.field textarea{min-height:85px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tablewrap{overflow:auto;margin-top:14px}table{border-collapse:collapse;width:100%;min-width:640px}th,td{text-align:right;border-bottom:1px solid var(--line);padding:11px;font-size:14px}th{background:#f5f8f5;color:#526158}.badge{display:inline-block;padding:3px 8px;border-radius:99px;background:#e6f3e9;color:#21634d;font-size:12px}.section{display:none}.section.active{display:block}.actionrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.msg{display:none;background:#e5f4e8;color:#205a39;padding:12px;border-radius:10px;margin-top:12px}.msg.show{display:block}.empty{padding:20px;text-align:center;color:var(--muted)}@media(max-width:850px){
+.wrap{width:min(100% - 24px,1180px)}
+.layout{grid-template-columns:1fr;gap:12px}
+.side{display:flex;overflow-x:auto;gap:4px;padding:7px;scrollbar-width:thin}
+.tab{white-space:nowrap;width:auto;flex:0 0 auto;padding:9px 11px}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.toprow{align-items:flex-start;flex-wrap:wrap}
+.toprow>div:last-child{display:flex;flex-wrap:wrap;gap:7px;max-width:100%}
+}
+@media(max-width:520px){
+.wrap{width:calc(100% - 20px)}
+.top{padding:10px 0}
+.toprow{gap:10px}
+.brand{font-size:16px;line-height:1.45;max-width:100%}
+.brand small{font-size:11px}
+.toprow>div:last-child{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.toprow .btn{min-width:0;padding:9px 8px;font-size:13px;white-space:normal;text-align:center}
+.main{padding:14px 0 28px}
+.panel{padding:13px;border-radius:13px}
+.head{align-items:flex-start;margin-bottom:12px}
+.head h1{font-size:22px;line-height:1.4}
+.head p{font-size:13px}
+.stats{gap:8px;margin-bottom:12px}
+.stat{padding:10px;border-radius:12px;min-width:0}
+.stat small{font-size:11px}
+.stat strong{font-size:21px;overflow-wrap:anywhere}
+.grid2{grid-template-columns:1fr;gap:4px}
+.field{margin:9px 0}
+.field label{font-size:14px}
+.field input,.field textarea,.field select{padding:9px;font-size:16px}
+.actionrow{gap:7px}
+.actionrow .btn{flex:1 1 auto}
+table{min-width:580px}
+}
+@media(max-width:360px){
+.stats{grid-template-columns:1fr 1fr}
+.toprow>div:last-child{grid-template-columns:1fr}
+.brand{font-size:15px}
+}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head><body>
 <header class="top"><div class="wrap toprow"><div class="brand">لوحة إدارة دليل الفرسان<small>إدارة التخصصات ومعلومات القبول والإرشاد الجامعي</small></div><div style="display:flex;gap:8px;align-items:center"><button class="btn" id="signOutBtn" style="display:none">تسجيل الخروج</button><a class="btn" href="./">عرض الموقع ↗</a></div></div></header>
