@@ -10,6 +10,7 @@
 @media(max-width:800px){.navlinks{display:none}.hero{padding:42px 0}.hero-grid{grid-template-columns:1fr;gap:22px}.cards{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.section{padding:36px 0}.section-head{align-items:flex-start;flex-direction:column}.section-head .field{width:100%}.callout{align-items:flex-start;flex-direction:column}}
 @media(max-width:520px){.cards{grid-template-columns:1fr}.hero h1{font-size:36px}.brand{font-size:16px}.pill{padding:10px 12px}.section-head h2{font-size:23px}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <header class="top"><div class="wrap nav">
@@ -47,8 +48,8 @@
 <div class="field"><label for="classNumber">الفصل</label><input id="classNumber" name="classNumber" required placeholder="مثال: ١٠٧"></div>
 <div class="field"><label for="interests">وش ميولك؟</label><textarea id="interests" name="interests" required placeholder="اكتب اهتماماتك والمواد أو المجالات اللي تحبها..."></textarea></div>
 <div class="field"><label for="discovery">وش عرفت عن ميولك؟ <span class="muted">(اختياري)</span></label><textarea id="discovery" name="discovery" placeholder="اكتب أي شيء اكتشفته عن نفسك..."></textarea></div>
-<div class="notice">نسخة التطوير الحالية لا ترسل بيانات الطلاب إلى قاعدة بيانات بعد. لا تدخل معلومات حساسة. سنفعّل الحفظ بعد إعداد قاعدة البيانات وصلاحيات الاطلاع للمدرسة.</div>
-<button class="btn dark" type="submit">تحقق من الاستبيان</button><div class="status" id="surveyStatus" role="status"></div></form>
+<div class="notice">سيُحفظ الاستبيان في قاعدة بيانات دليل الفرسان، ولن يتمكن من الاطلاع على إجاباتك إلا المشرف المخوّل. لا تكتب معلومات حساسة لا يحتاجها الاستبيان.</div>
+<button class="btn dark" type="submit">إرسال الاستبيان</button><div class="status" id="surveyStatus" role="status"></div></form>
 </div></div></section>
 <section class="section"><div class="wrap"><div class="callout"><div><h2>تذكّر</h2><p>اختيار التخصص قرار شخصي. جرّب، اسأل، اقرأ عن طبيعة الدراسة والعمل، ثم ناقش خياراتك مع المرشد الطلابي وأسرتك.</p></div><a class="btn dark" href="#home">العودة للأعلى ↑</a></div></div></section>
 </main>
@@ -158,6 +159,19 @@ function renderMajors(search="",filterFields=null){const root=$("majorCards");ro
 $("majorSearch").addEventListener("input",e=>renderMajors(e.target.value));$("clearSaved").addEventListener("click",()=>{setSaved([]);renderSaved();renderMajors($("majorSearch").value)});renderMajors();renderSaved();
 $("calcAverage").addEventListener("click",()=>{const raw=$("gradeNames").value.split(/\n/).map(line=>{const m=line.match(/(-?\d+(?:\.\d+)?)/);return m?Number(m[1]):null}).filter(n=>n!==null);const box=$("averageResult");box.classList.remove("hidden");if(!raw.length||raw.some(n=>n<0||n>100)){box.textContent="أدخل درجات صحيحة من 0 إلى 100، درجة واحدة على الأقل.";return}const avg=raw.reduce((a,b)=>a+b,0)/raw.length;box.textContent="متوسط "+raw.length+" درجة: "+avg.toFixed(2)+"٪";});
 $("calcWeighted").addEventListener("click",()=>{const ids=["school","aptitude","achievement","other"];const scoreIds=["schoolScore","aptitudeScore","achievementScore","otherScore"];const weightIds=["schoolWeight","aptitudeWeight","achievementWeight","otherWeight"];const weights=weightIds.map(id=>Number($(id).value)||0);const sum=weights.reduce((a,b)=>a+b,0);const box=$("weightedResult");box.classList.remove("hidden");if(Math.abs(sum-100)>0.01){box.textContent="مجموع الأوزان يجب أن يساوي 100٪. المجموع الحالي: "+sum+"٪.";return}let total=0,used=0;for(let i=0;i<4;i++){const raw=$(scoreIds[i]).value;if(raw===""){if(weights[i]>0){box.textContent="أدخل الدرجة المطلوبة لكل وزن أكبر من صفر، أو اجعل وزنها صفرًا.";return}continue}const score=Number(raw);if(!Number.isFinite(score)||score<0||score>100){box.textContent="جميع الدرجات يجب أن تكون بين 0 و100.";return}total+=score*weights[i]/100;used+=weights[i]}if(used!==100){box.textContent="الأوزان المرتبطة بدرجات مدخلة يجب أن تساوي 100٪.";return}box.textContent="النسبة الموزونة حسب الأوزان التي أدخلتها: "+total.toFixed(2)+"٪. تأكد من مطابقة الأوزان لمعادلة الجامعة الرسمية.";});
-$("surveyForm").addEventListener("submit",e=>{e.preventDefault();$("surveyStatus").classList.add("show");$("surveyStatus").textContent="اكتمل التحقق من الحقول، لكن لم تُحفظ البيانات ولم تُرسل إلى المدرسة لأن قاعدة البيانات لم تُربط بعد.";});
+const { createClient } = supabase;
+const farsanSupabase = createClient("https://daqtkhhlqlkpypffecel.supabase.co", "sb_publishable_mwiKjxLYtMCXwZ_ZdC7TLA_6Gz4GbiD");
+$("surveyForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const button=$("surveyForm").querySelector("button[type=submit]"),status=$("surveyStatus");
+button.disabled=true;button.textContent="جارٍ الإرسال…";status.classList.add("show");status.textContent="جارٍ حفظ الاستبيان بشكل آمن…";
+const quizScores=(typeof scores!=="undefined"&&scores)?scores:{};
+const ranked=Object.entries(quizScores).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([field,score])=>({field,score,fieldName:(fields[field]&&fields[field].name)||field}));
+const quizAnswers=(typeof answers!=="undefined"&&Array.isArray(answers))?answers.map((answer,index)=>({questionIndex:index+1,answerIndex:answer})).filter(x=>x.answerIndex!==null):[];
+const payload={student_name:$("studentName").value.trim(),student_class:$("grade").value+" — فصل "+$("classNumber").value.trim(),answers:{grade:$("grade").value,classNumber:$("classNumber").value.trim(),interests:$("interests").value.trim(),quizAnswers,quizScores},top_interests:ranked,student_note:$("discovery").value.trim()||null};
+try{const {error}=await farsanSupabase.from("ilfarsana_interest_surveys").insert(payload);if(error)throw error;status.textContent="تم إرسال الاستبيان بنجاح. شكرًا لمشاركتك!";$("surveyForm").reset();}
+catch(err){console.error("Survey submission failed",err);status.textContent="تعذر إرسال الاستبيان الآن. تأكد من اتصال الإنترنت ثم حاول مرة أخرى.";}
+finally{button.disabled=false;button.textContent="إرسال الاستبيان";}
+});
 </script>
 </body></html>
